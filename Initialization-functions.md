@@ -26,7 +26,7 @@ Initialize the parameters of the motor.  This must be called after the board is 
 
 **input**
 - steps: maximum number of steps
-- pi: pi location in step number
+- pi: photo interrupter limit switch (pi) location in step number
 - move: (optional, True) move motor to home position or (False) initialize without moving. 
 - accel: (optional, 0) motor acceleration steps (check motor control documentation to see if this variable is supported in firmware)
 
