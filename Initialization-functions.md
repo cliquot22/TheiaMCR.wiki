@@ -18,6 +18,8 @@ This is the top level class for all interactions with the MCR600 series boards
 - motor
 - board
 # Motor initialization
+Motors must be initialized.  Initializing the focus motor will create a Class.focus instance which has movement and other commands such as Class.focus.moveAbs().  See [[motor movements|Motor movement functions]] for more information.  
+
 `focusInit(self, steps:int, pi:int, move:bool=True, accel:int=0) -> bool`
 
 Initialize the parameters of the motor.  This must be called after the board is initialized.  
