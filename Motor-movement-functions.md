@@ -1,7 +1,7 @@
 # Home
 `home(self) -> int`
 
-Send the motor to the PI location by moving 110% of the maximum number of steps.  The motor
+Motor subclass function: Send the motor to the PI location by moving 110% of the maximum number of steps.  The motor
 will automatically and instantly stop at the PI locaiton.  The respectLimits variable will be reset
 to the original value after doing the home movement.  
 
@@ -21,7 +21,7 @@ to the original value after doing the home movement.
 # Move absolute
 `moveAbs(self, step:int) -> int`
 
-Move the motor to the home position then to the absolute step number.  The step must be an integer
+Motor subclass function: Move the motor to the home position then to the absolute step number.  The step must be an integer
 step number and can not be outside the PI position (i.e. can't be 8000 if the PI position is 7800)
 
 **input** 
@@ -37,7 +37,7 @@ step number and can not be outside the PI position (i.e. can't be 8000 if the PI
 # Move relative
 `moveRel(self, steps:int, correctForBL:bool=True) -> int`
 
-Move the motor by a number of steps.  This can be positive or negative movement.  
+Motor subclass function: Move the motor by a number of steps.  This can be positive or negative movement.  
 By default this will compensate for backlash in the motor when moving towards the PI limit position.  
 Steps won't exceed the motor limits but PI trigger will stop the motor.  If the steps go beyond the 
 hard stop, the step counter will be off and the motor will have to be home initialized.  
@@ -53,7 +53,7 @@ hard stop, the step counter will be off and the motor will have to be home initi
 ]
 
 # IRC state
-The IR cut motor is separate from focus/zoom/iris motors.  It is not part of the motor subclass.  This function can be called directly by `Class.IRCState()`.  
+The IR cut motor is separate from focus/zoom/iris motors.  It is *not* part of the motor subclass.  This function can be called directly by `Class.IRCState()`.  
 
 `IRCState(self, state:bool) -> int`
 
