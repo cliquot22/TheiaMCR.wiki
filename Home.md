@@ -23,6 +23,7 @@ There are functions to initialize the board and motors and to control the moveme
 - motor.setRespectLimits: turn on or off the home position limit stops for focus and zoom
 
 [[Important variables|Important variables]]
+
 Each motor has these variables available
 - motor.currentStep: current motor step number
 - motor.currentSpeed: current motor speed in pulses per second (pps)
