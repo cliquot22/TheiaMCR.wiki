@@ -3,9 +3,8 @@
 
 Class initialization
 This class is used for interacting with the Theia MCR motor control boards. 
-Initialize the MCR board (this class) before any commands can be sent.  
+Initialize the MCR board (this class) before any commands can be sent.  Motor initialization (focusInit, zoomInit, irisInit) must be called separately for each motor. 
 Successful initialization is confirmed by receiving the board firmware version from the board.  
-Motor initialization (focusInit, zoomInit, irisInit) must be called separately for each motor. 
 
 This is the top level class for all interactions with the MCR600 series boards
 
