@@ -1,7 +1,7 @@
 # Theia Technologies motor control board interface
-[Theia Technologies](https://www.theiatech.com) offers a [MCR600 motor control board](https://www.theiatech.com/lenses/accessories/mcr/) for controlling Theia's motorized lenses.  This board controls focus, zoom, iris, and IRC filter motors.  It can be connected to a host comptuer by USB, UART, or I2C connection.  This software supports virtual com port connections (USB) at this time.  
+[Theia Technologies](https://www.theiatech.com) offers a [MCR600 motor control board](https://www.theiatech.com/lenses/accessories/mcr/) for controlling Theia's motorized lenses.  This board controls focus, zoom, iris, and IRC filter motors.  It can be connected to a host computer by USB, UART, or I2C connection.  This software supports virtual com port connections (USB) at this time.  
 Theia's motorized lens should be connected to the MCR600 board and the board should be connected to the host computer via USB connection through a virtual com port.  
-There are functions to initialize the board and motors and to control the movements (relative, absolute, etc).  The board must be initialized first using the MCRControl __init__ function.  Then the motors must all be initialized with their steps and limit positions.  The init commands will create instances of the motor class for each motor which can be accessed by focus, zoom, and iris named instances.  
+There are functions to initialize the board and motors and to control the movements (relative, absolute, etc).  The board must be initialized first using the MCRControl `__init__` function.  Then the motors must all be initialized with their steps and limit positions.  The initialization commands will create instances of the motor class for each motor which can be accessed by focus, zoom, and iris named instances.  
 
 # Contents
 [[Initialization functions|Initialization functions]]
