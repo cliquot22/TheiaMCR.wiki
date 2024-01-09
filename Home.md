@@ -5,32 +5,26 @@ There are functions to initialize the board and motors and to control the moveme
 
 # Contents
 [[Initialization functions|Initialization functions]]
-
-[[Motor movement functions|Motor movement functions]]
-
-[[Information and setting functions|Information and setting functions]]
-
-[[Important variables|Important variables]]
-
-## Initialization functions
 - create a MCRControl class instance to initialize the board communications
 - focusInit, zoomInit, irisInit: initialize the motors
 - IRCInit: initialize the IR cut filter motor
-## Motor movement functions
+
+[[Motor movement functions|Motor movement functions]]
 - IRCState: set the filter switch state to 0 or 1 
 (For the following functions "motor" is replaced with "focus", "zoom" or "iris")
 - motor.home: send the motor to the home position and set the current step number
 - motor.moveAbs: move the motor to an absolute step number after sending it to home first.  Moving to absolute step < 0 is possible if setRespectLimits(False).  
 - motor.moveRel: move by a relative number of steps
-## Information and setting functions
+
+[[Information and setting functions|Information and setting functions]]
 - MCRBoard.readFWRevision: read board firmware revision
 - MCRBoard.readBoardSN: read board serial number
 - motor.setMotorSpeed: set the motor speed in pulses per second (pps)
 - motor.setRespectLimits: turn on or off the home position limit stops for focus and zoom
 
-# Important variables
+[[Important variables|Important variables]]
 Each motor has these variables available
 - motor.currentStep: current motor step number
 - motor.currentSpeed: current motor speed in pulses per second (pps)
 - motor.maxSteps: maximum number of steps for the full range of movement
-- motor.PIStep: photo interrupter limit switch step position (within the full range of movement).  After sending the motor to home, the current step will be set to this PIStep number.  
+- motor.PIStep: photo interrupter limit switch step position (within the full range of movement).  After sending the motor to home, the current step will be set to this PIStep number. 
