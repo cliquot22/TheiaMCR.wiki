@@ -48,3 +48,12 @@ Initialize the parameters of the motor.  This must be called after the board is 
 - move: (optional, True) move motor to home position or (False) initialize without moving. 
 ### return: 
 [True] if motor initialization was successful
+
+---
+`IRCInit(self) -> bool`
+
+Initialize the parameters of the IRC motor.  
+For the IRC switch motor: maximum 1000 steps allows 1 second activation time (at speed 1000pps).  The activation
+time is set by the number of steps (1 step = 1 ms).  See the motor control documentation for more info.  
+### return: 
+[True]
