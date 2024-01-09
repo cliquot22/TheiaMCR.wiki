@@ -22,10 +22,11 @@ There are functions to initialize the board and motors and to control the moveme
 - motor.setMotorSpeed: set the motor speed in pulses per second (pps)
 - motor.setRespectLimits: turn on or off the home position limit stops for focus and zoom
 
-[[Important variables|Important variables]]
+## Important variables
 
 Each motor has these variables available
 - motor.currentStep: current motor step number
 - motor.currentSpeed: current motor speed in pulses per second (pps)
 - motor.maxSteps: maximum number of steps for the full range of movement
 - motor.PIStep: photo interrupter limit switch step position (within the full range of movement).  After sending the motor to home, the current step will be set to this PIStep number. 
+- motor.PISide: the position of the limit switch; closer to motor step 0 (motor.PISide = -1) or closer to the maximum motor step (motor.PISide = 1).  
