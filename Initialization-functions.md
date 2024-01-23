@@ -68,3 +68,29 @@ time is set by the number of steps (1 step = 1 ms).  See the motor control docum
 
 **return**
 [True]
+
+# Board communication
+The communication path can be changed to I2C or UART communication.  For the electrical wire connection, both these paths go through the J2 connector.  See the driver instructions in the "specifications and instructions" folder at Theia's shared Dropbox folder ([TheiaTech.com/mcr](https://theiatech.com/mcr)).  
+
+First communication with the board should be done using the USB cable.  The `setCommunicationPath()` command can be sent to change the communication path after board initialization is completed.  
+```
+import TheiaMCR as mcr
+import time
+comport = 'com4'
+
+# create the motor control board instance
+MCR = mcr.MCRControl(comport)
+
+# New path ('USB' | 1, 'UART' | 2, 'I2C' | 0)
+MCR.MCRBoard.setCommunicationPath('USB')
+
+# Wait >700ms for reboot
+time.sleep(1)
+```
+
+**input**
+- path: new communication path to set as string or integer ('USB' | 1, 'UART' | 2, 'I2C' | 0)
+
+**return**
+[success]
+If the new path was successfully set, the board will reboot (allow >700ms before sending new commands).  Commands will not be available on the previous (USB) communication path.  
