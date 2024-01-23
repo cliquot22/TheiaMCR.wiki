@@ -3,7 +3,7 @@
 
 Class initialization
 This class is used for interacting with the Theia MCR motor control boards. 
-Initialize the MCR board (this class) before any commands can be sent.  Motor initialization (focusInit, zoomInit, irisInit) must be called separately for each motor. The board subclass is automatically initialized creating a `Class.MCRBoard` instance.  
+Initialize the MCR board (this class) before any commands can be sent.  Motor initialization (focusInit, zoomInit, irisInit) must be called separately for each motor. The controllerClass subclass is automatically initialized creating a `MCRBoard = Class.controllerClass` instance.  
 Successful initialization is confirmed by receiving the board firmware version from the board.  
 
 This is the top level class for all interactions with the MCR600 series boards
