@@ -31,7 +31,7 @@ Initialize the parameters of the motor.  This must be called after the board is 
 - accel: (optional, 0) motor acceleration steps (check motor control documentation to see if this variable is supported in firmware)
 
 **return**
-[True] if motor initialization was successful
+[True | False] motor initialization successful
 
 ---
 `zoomInit(self, steps:int, pi:int, move:bool=True, accel:int=0) -> bool`
@@ -45,7 +45,7 @@ Initialize the parameters of the motor.  This must be called after the board is 
 - accel: (optional, 0) motor acceleration steps (check motor control documentation to see if this variable is supported in firmware)
 
 **return**
-[True] if motor initialization was successful
+[True | False] motor initialization successful
 
 ---
 `irisInit(self, steps:int, move:bool=True) -> bool`
@@ -57,7 +57,7 @@ Initialize the parameters of the motor.  This must be called after the board is 
 - move: (optional, True) move motor to home position or (False) initialize without moving. 
 
 **return**
-[True] if motor initialization was successful
+[True | False] motor initialization successful
 
 ---
 `IRCInit(self) -> bool`
@@ -67,7 +67,7 @@ For the IRC switch motor: maximum 1000 steps allows 1 second activation time (at
 time is set by the number of steps (1 step = 1 ms).  See the motor control documentation for more info.  
 
 **return**
-[True]
+[True | False] motor initialization successful
 
 # Board communication
 The communication path can be changed to I2C or UART communication.  For the electrical wire connection, both these paths go through the J2 connector.  See the driver instructions in the "specifications and instructions" folder at Theia's shared Dropbox folder ([TheiaTech.com/mcr](https://theiatech.com/mcr)).  
