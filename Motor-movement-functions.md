@@ -66,4 +66,4 @@ Set the IRC state to either visible or clear filter (or other options depending 
 ]
 
 **return**
-[0]
+[new state (0 | 1)]
