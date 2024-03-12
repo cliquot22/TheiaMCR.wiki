@@ -53,7 +53,9 @@ Set the communication path to I2C (0), USB (1), or UART (2).
 Once the new path is set, the board will reboot and the existing path will be disabled.  
 Wait >700ms for reboot before sending additional commands.  
 See Theia-motor-driver-instructions (available from the website https://theiatech.com/mcr) for more information about wiring and power for the different paths.  
+
 **input**  
 - path: new path as integer or string (all caps)
+
 **return**  
 [success]
