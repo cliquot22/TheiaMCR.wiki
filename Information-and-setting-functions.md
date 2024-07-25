@@ -76,7 +76,7 @@ NOTE: The returned values may be None if reading the motor setup is unsuccessful
 - id: motor id (focus/zoom/iris/IRC)
 
 ### return: 
-[
+[  
   success: True if MCR returned a valid response,  
   motor type: stepper (0) or DC (1),   
   use left stop: True/False,   
