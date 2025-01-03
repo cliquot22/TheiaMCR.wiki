@@ -2,7 +2,8 @@
 `home(self) -> int`
 
 Motor subclass function: Send the motor to the PI location by moving 110% of the maximum number of steps.  The motor
-will automatically and instantly stop at the PI locaiton.  The respectLimits variable will be reset
+will automatically and instantly stop at the PI location.  From the PI position, the motor will step back ~100 steps 
+and then forward to the PI at a slower pace to avoid overshooting the position. The respectLimits variable will be reset
 to the original value after doing the home movement.  
 
 **input**
@@ -21,8 +22,8 @@ to the original value after doing the home movement.
 # Move absolute
 `moveAbs(self, step:int) -> int`
 
-Motor subclass function: Move the motor to the home position then to the absolute step number.  The step must be an integer
-step number and can not be outside the PI position (i.e. can't be 8000 if the PI position is 7800)
+Motor subclass function: Move the motor to the home position (see the home function above) then to the absolute step number.  
+The step must be an integer step number and can not be outside the PI position (i.e. can't be 8000 if the PI position is 7800)
 
 **input** 
 - step: the final target step to move to (NOTE: backlash is compensated for because the abs move will always move away from the PI position. )
