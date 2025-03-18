@@ -54,9 +54,9 @@ hard stop, the step counter will be off and the motor will have to be home initi
 ]
 
 # IRC state
-The IR cut motor is separate from focus/zoom/iris motors.  It is *not* part of the motor subclass.  This function can be called directly by `Class.IRCState()`.  
+The IR cut motor is part of the motor class but has very limited functions available.  It can only be set to 2 states.    
 
-`IRCState(self, state:int) -> int`
+`IRC.State(self, state:int) -> int`
 
 Set the IRC state to either visible or clear filter (or other options depending on the lens model)
 
@@ -67,4 +67,4 @@ Set the IRC state to either visible or clear filter (or other options depending 
 ]
 
 **return**
-[new state (0 | 1)]
+[new state (0 | 1) | errorCode (<0)]
