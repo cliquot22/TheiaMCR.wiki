@@ -1,24 +1,27 @@
 # Class initialization
-`__init__(self, com:str)`
+`__init__(self, serialPort:str, moduleDebugLevel:bool=False, communicationDebugLevel:bool=False, logFiles:bool=True)`
 
 Class initialization
 This class is used for interacting with the Theia MCR motor control boards. 
-Initialize the MCR board (this class) before any commands can be sent.  Motor initialization (focusInit, zoomInit, irisInit) must be called separately for each motor. The controllerClass subclass is automatically initialized creating a `MCRBoard = Class.controllerClass` instance.  
-Successful initialization is confirmed by receiving the board firmware version from the board.  
+Initialize the MCR board (this class) before any commands can be sent.  Motor initialization (focusInit, zoomInit, irisInit) must be called separately for each motor. The controllerClass subclass is automatically initialized creating a `MCRBoard = MCRControl.controllerClass` instance.  
+Successful initialization is confirmed by receiving the board firmware version from the board.  This can be checked with the `MCRControl.MCRInitialized` variable.  
 
 This is the top level class for all interactions with the MCR600 series boards
 
 **input**
-- com: the com port name of the board (e.g. "com21").  The com port name is formatted for Windows.  
+        - serial_port: the serial port name of the board (e.g. "com21" or "/dev/ttyAMA0").   
+        - moduleDebugLevel (optional boolean: False): Set true to set the level to DEBUG for the console stream instead of the default of INFO
+        - communicationDebugLevel (optional boolean: False): Set true to print the serial port communication to the console (and all debug level logs).  This is not recommended for production use.  
+        - logFiles (optional boolean: True): Set true to create log files for the MCR board.  The log files will be created in the user directory.
 
 **class variables**
 - MCRInitialized: set when the board is successfully initialized (not the motors)
 
 **Sub-classes**
 - motor
-- board
+- controllerClass
 # Motor initialization
-Motors must be initialized.  Initializing the focus motor will create a Class.focus instance which has movement and other commands such as `Class.focus.moveAbs()`.  See [[motor movements|Motor movement functions]] for more information.  
+Motors must be initialized.  Initializing the focus motor will create a MCRControl.focus instance which has movement and other commands such as `MCRControl.focus.moveAbs()`.  See [[motor movements|Motor movement functions]] for more information.  
 
 `focusInit(self, steps:int, pi:int, move:bool=True, accel:int=0) -> bool`
 
@@ -70,7 +73,7 @@ time is set by the number of steps (1 step = 1 ms).  See the motor control docum
 [True | False] motor initialization successful
 
 # Board communication
-The communication path can be changed to I2C or UART communication.  For the electrical wire connection, both these paths go through the J2 connector.  See the driver instructions in the "specifications and instructions" folder at Theia's shared Dropbox folder ([TheiaTech.com/mcr](https://theiatech.com/mcr)).  
+The communication path can be changed from USB to I2C or UART communication.  For the electrical wire connection, both these paths go through the J2 connector.  See the driver instructions in the "specifications and instructions" folder at Theia's shared Dropbox folder ([TheiaTech.com/mcr](https://theiatech.com/mcr)).  
 
 First communication with the board should be done using the USB cable.  The `setCommunicationPath()` command can be sent to change the communication path after board initialization is completed.  
 ```
