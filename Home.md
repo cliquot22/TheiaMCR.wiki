@@ -15,12 +15,12 @@ There are functions to initialize the board and motors and to control the moveme
 - motor.home: send the motor to the home position and set the current step number
 - motor.moveAbs: move the motor to an absolute step number after sending it to home first.  Moving to absolute step < 0 is possible if setRespectLimits(False).  
 - motor.moveRel: move by a relative number of steps
+- motor.setMotorSpeed: set the motor speed in pulses per second (pps)
+- motor.setRespectLimits: turn on or off the home position limit stops for focus and zoom
 
 [[Information and setting functions|Information and setting functions]]
 - MCRBoard.readFWRevision: read board firmware revision
 - MCRBoard.readBoardSN: read board serial number
-- motor.setMotorSpeed: set the motor speed in pulses per second (pps)
-- motor.setRespectLimits: turn on or off the home position limit stops for focus and zoom
 
 ## Important variables
 
