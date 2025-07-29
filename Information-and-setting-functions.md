@@ -40,15 +40,17 @@ the limits should be turned off to get to the target motor position.
 - state: set or remove the limit
 
 # Read motor configuration
-`MCRReadMotorSetup(self) -> tuple`
+`readMotorSetup(self) -> tuple`
 
-Motor class function: Read the configuration of the motor (e.g. `zoom.MCRReadMotorSetup()`).  The configuration includes: 
+Motor class function: Read the configuration of the motor (e.g. `zoom.readMotorSetup()`).  The configuration includes: 
+- read success  
 - motor type: stepper (0) or DC (1)
 - use wide/far stop: True/False (left stop)
 - use tele/near stop: True/False (right stop)
 - max steps: maximum number of steps in the range of the motor
 - min speed: (pps) minimum speed
 - max speed: (pps) maximum speed  
+- OK | error value  
 NOTE: The returned values may be None if reading the motor setup is unsuccessful
 
 ### return: 
@@ -64,13 +66,12 @@ NOTE: The returned values may be None if reading the motor setup is unsuccessful
 ]
 
 # Write motor configuration
-`MCRWriteMotorSetup(self, useWideFarStop:bool, useTeleNeartStop:bool, maxSteps:int, minSpeed:int, maxSpeed:int) -> bool`
+`writeMotorSetup(self, useWideFarStop:bool, useTeleNeartStop:bool, maxSteps:int, minSpeed:int, maxSpeed:int) -> bool`
 
-Motor class function: Write the configuration of the motor (e.g `zoom.MCRWriteMotorSetup(...)`). This is stored in the controller board memory for each motor and will
+Motor class function: Write the configuration of the motor (e.g `zoom.writeMotorSetup(...)`). This is stored in the controller board memory for each motor and will
 persist over restart of the board.  
 
 ### input: 
-- id: motor id (focus/zoom/iris/IRC)
 - useWideFarStop: True/False (left stops)
 - useTeleNearStop: True/False (right stops)
 - maxSteps: maximum number of steps
