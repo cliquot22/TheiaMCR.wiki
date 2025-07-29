@@ -19,7 +19,7 @@ Replies with a string representing the board serial number read from the respons
 # Set motor speed
 `setMotorSpeed(self, speed) -> int`
 
-Motor subclass function: Set the motor speed.  It should be in the range for the motor (typically 200-1200 for focus/zoom and 10-200 for iris).  
+Motor subclass function: Set the motor speed (e.g `zoom.setMotorSpeed(1200)`).  It should be in the range for the motor (typically 200-1200 for focus/zoom and 10-200 for iris).  
 
 **input**
 - speed: speed to set [pps]
@@ -33,7 +33,7 @@ Motor subclass function: Set the motor speed.  It should be in the range for the
 # Set respect limits
 `setRespectLimits(self, state:bool)`
 
-Motor subclass function: Set the flag to stop motor moves at the PI limits or to continue past the limits.  In some cases
+Motor subclass function: Set the flag to stop motor moves at the PI limits or to continue past the limits (e.g `zoom.setRespectLimits(False)`).  In some cases
 the limits should be turned off to get to the target motor position.  
 
 **input** 
@@ -42,7 +42,7 @@ the limits should be turned off to get to the target motor position.
 # Read motor configuration
 `MCRReadMotorSetup(self) -> tuple`
 
-Motor class function: Read the configuration of the motor.  The configuration includes: 
+Motor class function: Read the configuration of the motor (e.g. `zoom.MCRReadMotorSetup()`).  The configuration includes: 
 - motor type: stepper (0) or DC (1)
 - use wide/far stop: True/False (left stop)
 - use tele/near stop: True/False (right stop)
@@ -66,7 +66,7 @@ NOTE: The returned values may be None if reading the motor setup is unsuccessful
 # Write motor configuration
 `MCRWriteMotorSetup(self, useWideFarStop:bool, useTeleNeartStop:bool, maxSteps:int, minSpeed:int, maxSpeed:int) -> bool`
 
-Motor class function: Write the configuration of the motor. This is stored in the controller board memory for each motor and will
+Motor class function: Write the configuration of the motor (e.g `zoom.MCRWriteMotorSetup(...)`). This is stored in the controller board memory for each motor and will
 persist over restart of the board.  
 
 ### input: 
@@ -79,3 +79,12 @@ persist over restart of the board.
 
 ### return: 
 [True] if MCR returned a valid response
+
+# Check and restart serial port communication
+`checkBoardCommunication(self) -> bool`
+
+Check if the serial port is open and the MCR board is accepting and returning commands.  If the test is not successful, 
+the serial port will be closed and reopened.  Communication will be attempted again.  The result of the final test is returned.  
+
+### return:  
+[True/False] result of communication with the board. 
