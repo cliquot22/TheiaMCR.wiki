@@ -1,5 +1,10 @@
 # Move responses
-The response buffer is not cleared when read.  To be sure the response buffer refers to the most recent movement, a serial number or firmware revision can be requested.  This will change the first response byte.  
+The response buffer is not cleared when read.  To be sure the response buffer refers to the most recent movement command, a serial number or firmware revision can be requested.  This will change the first response byte from a movement response (0x74) to a different value (0x79 or 0x76).  This way, when the response is read and the first byte is 0x74, you can be sure this was for the most recent move.  
+```
+focus.home()              # response [0x74 0x00 0x0D]
+board.readFWRevision()    # response [0x76 0x05 0x03 0x01 0x00 0x00 0x0d]
+focus.moveAbs(1000)       # response [0x74 0x00 0x0d]
+```
 
 # Home
 `home(self) -> int`
