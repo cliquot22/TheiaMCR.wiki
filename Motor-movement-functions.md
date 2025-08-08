@@ -6,6 +6,8 @@ board.readFWRevision()    # response [0x76 0x05 0x03 0x01 0x00 0x00 0x0D]
 focus.moveAbs(1000)       # response [0x74 0x00 0x0D]
 ```
 
+If the move failed (second byte 0x01), check the top class variable `boardConnectionState` to see if the com port is still connected or has been automatically reconnected.  The number of automatic reconnections is counted in `boardConnectionRestart`.  
+
 # Home
 `home(self) -> int`
 
