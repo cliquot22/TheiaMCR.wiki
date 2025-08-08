@@ -1,3 +1,6 @@
+# Move responses
+The response buffer is not cleared when read.  To be sure the response buffer refers to the most recent movement, a serial number or firmware revision can be requested.  This will change the first response byte.  
+
 # Home
 `home(self) -> int`
 
