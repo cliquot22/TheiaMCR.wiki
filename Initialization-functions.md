@@ -15,11 +15,15 @@ This is the top level class for all interactions with the MCR600 series boards
         - logFiles (optional boolean: True): Set true to create log files for the MCR board.  The log files will be created in the user directory.
 
 **class variables**
-- MCRInitialized: set when the board is successfully initialized (not the motors)
+- MCRInitialized: set when the MCR class is initialized and logging has started
+- boardInitialized: set when the MCR board is initialized and com port is open
+- boardCommunicationState: current state of the com port (True if open and available)
+- boardCommunicationRestart: (int) number of times the com port has been automatically reconnected
 
 **Sub-classes**
 - motor
 - controllerClass
+- MCRCom (serial communication with the board)
 # Motor initialization
 Motors must be initialized.  Initializing the focus motor will create a MCRControl.focus instance which has movement and other commands such as `MCRControl.focus.moveAbs()`.  See [[motor movements|Motor movement functions]] for more information.  
 
