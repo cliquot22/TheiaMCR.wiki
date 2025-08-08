@@ -18,7 +18,7 @@ This is the top level class for all interactions with the MCR600 series boards
 - MCRInitialized: set when the MCR class is initialized and logging has started
 - boardInitialized: set when the MCR board is initialized and com port is open
 - boardCommunicationState: current state of the com port (True if open and available)
-- boardCommunicationRestart: (int) number of times the com port has been automatically reconnected
+- boardCommunicationRestarts: (int) number of times the com port has been automatically reconnected
 
 **Sub-classes**
 - motor
