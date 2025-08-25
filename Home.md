@@ -17,6 +17,7 @@ There are functions to initialize the board and motors and to control the moveme
 - motor.moveRel: move by a relative number of steps
 - motor.setMotorSpeed: set the motor speed in pulses per second (pps)
 - motor.setRespectLimits: turn on or off the home position limit stops for focus and zoom
+- motor.slowHomeApproach: (True) the motor will seek the home PI position, then jog back and seek it again at a slower speed.  If it is off, the motor won't do the additional jogging.  
 
 [[Information and setting functions|Information and setting functions]]
 - MCRBoard.readFWRevision: read board firmware revision
