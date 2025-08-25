@@ -113,5 +113,7 @@ persist over restart of the board.
 Check if the serial port is open and the MCR board is accepting and returning commands.  If the test is not successful, 
 the serial port will be closed and reopened.  Communication will be attempted again.  The result of the final test is returned.  
 
+This is a top level function (`MCR.checkBoardCommunication()`).  
+
 ### return:  
 [True/False] result of communication with the board. 
