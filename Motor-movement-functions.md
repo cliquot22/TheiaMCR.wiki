@@ -30,7 +30,7 @@ to the original value after doing the home movement.
 ]
 
 ## Motor home speed
-The motor homing routine can be set by changing the variable `motor.slowHomeApproach = True/False`.  If this is set to False, the motor will seek the home PI position and stop.  If it is set to True, the motor will do an additional jog away from the home position, then seek the home PI position a second time at a slower speed.  
+The motor homing routine can be set by changing the variable `motor.slowHomeApproach = True/False`.  If this is set to False (the default), the motor will seek the home PI position and stop.  If it is set to True, the motor will do an additional jog away from the home position, then seek the home PI position a second time at a slower speed.  
 
 # Move absolute
 `moveAbs(self, step:int) -> int`
