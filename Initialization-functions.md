@@ -1,5 +1,5 @@
 # Class initialization
-`__init__(self, serialPort:str, moduleDebugLevel:bool=False, communicationDebugLevel:bool=False, logFiles:bool=True)`
+`__init__(self, serialPortName:str, moduleDebugLevel:bool=False, communicationDebugLevel:bool=False, logFiles:bool=True)`
 
 Class initialization
 This class is used for interacting with the Theia MCR motor control boards. 
@@ -9,7 +9,7 @@ Successful initialization is confirmed by receiving the board firmware version f
 This is the top level class for all interactions with the MCR600 series boards
 
 **input**
-        - serial_port: the serial port name of the board (e.g. "com21" or "/dev/ttyAMA0").   
+        - serialPortName: the serial port name of the board (e.g. "com21" or "/dev/ttyAMA0").   
         - moduleDebugLevel (optional boolean: False): Set true to set the level to DEBUG for the console stream instead of the default of INFO
         - communicationDebugLevel (optional boolean: False): Set true to print the serial port communication to the console (and all debug level logs).  This is not recommended for production use.  
         - logFiles (optional boolean: True): Set true to create log files for the MCR board.  The log files will be created in the user directory.
@@ -27,7 +27,7 @@ This is the top level class for all interactions with the MCR600 series boards
 # Motor initialization
 Motors must be initialized.  Initializing the focus motor will create a MCRControl.focus instance which has movement and other commands such as `MCRControl.focus.moveAbs()`.  See [[motor movements|Motor movement functions]] for more information.  
 
-`focusInit(self, steps:int, pi:int, move:bool=True, accel:int=0) -> bool`
+`focusInit(self, steps:int, pi:int, move:bool=True, accel:int=0, homingSpeed:int=-1) -> bool`
 
 Initialize the parameters of the motor.  This must be called after the board is initialized.  
 
@@ -36,12 +36,13 @@ Initialize the parameters of the motor.  This must be called after the board is 
 - pi: photo interrupter limit switch (pi) location in step number
 - move: (optional, True) move motor to home position or (False) initialize without moving. 
 - accel: (optional, 0) motor acceleration steps (check motor control documentation to see if this variable is supported in firmware)
+- homingSpeed: (optional, -1) motor homing speed. If set to -1, it will use the default homing speed.
 
 **return**
 [True | False] motor initialization successful
 
 ---
-`zoomInit(self, steps:int, pi:int, move:bool=True, accel:int=0) -> bool`
+`zoomInit(self, steps:int, pi:int, move:bool=True, accel:int=0, homingSpeed:int=-1) -> bool`
 
 Initialize the parameters of the motor.  This must be called after the board is initialized.  
 
@@ -50,18 +51,20 @@ Initialize the parameters of the motor.  This must be called after the board is 
 - pi: pi location in step number
 - move: (optional, True) move motor to home position or (False) initialize without moving. 
 - accel: (optional, 0) motor acceleration steps (check motor control documentation to see if this variable is supported in firmware)
+- homingSpeed: (optional, -1) motor homing speed. If set to -1, it will use the default homing speed.
 
 **return**
 [True | False] motor initialization successful
 
 ---
-`irisInit(self, steps:int, move:bool=True) -> bool`
+`irisInit(self, steps:int, move:bool=True, homingSpeed:int=-1) -> bool`
 
 Initialize the parameters of the motor.  This must be called after the board is initialized.  
 
 **input**
 - steps: maximum number of steps
 - move: (optional, True) move motor to home position or (False) initialize without moving. 
+- homingSpeed: (optional, -1) motor homing speed. If set to -1, it will use the default homing speed. 
 
 **return**
 [True | False] motor initialization successful

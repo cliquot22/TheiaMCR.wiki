@@ -11,9 +11,8 @@ If the move failed (second byte 0x01), check the top class variable `boardConnec
 # Home
 `home(self) -> int`
 
-Motor subclass function: Send the motor to the PI location by moving 110% of the maximum number of steps.  The motor
-will automatically and instantly stop at the PI location.  From the PI position, the motor will step back ~100 steps 
-and then forward to the PI at a slower pace to avoid overshooting the position. The respectLimits variable will be reset
+Motor subclass function: Send the motor to the PI location using the 0x73 firmware moveAbs command (TheiaMCR v.3.4).  The motor
+will automatically and instantly stop at the PI location.  The respectLimits variable will be reset
 to the original value after doing the home movement.  
 
 **input**
@@ -29,14 +28,11 @@ to the original value after doing the home movement.
     err_bad_move: (PI was nto set or triggered (call motorInit first))  
 ]
 
-## Motor home speed
-The motor homing routine can be set by changing the variable `motor.slowHomeApproach = True/False`.  If this is set to False (the default), the motor will seek the home PI position and stop.  If it is set to True, the motor will do an additional jog away from the home position, then seek the home PI position a second time at a slower speed.  
-
 # Move absolute
 `moveAbs(self, step:int) -> int`
 
-Motor subclass function: Move the motor to the home position (see the home function above) then to the absolute step number.  
-The step must be an integer step number and can not be outside the PI position (i.e. can't be 8000 if the PI position is 7800)
+Motor subclass function: Move the motor to the home position then to the absolute step number using the built-in firmware function 0x73 (TheiaMCR v.3.4).  
+The step must be an integer step number.  If respectLimits is True, the target step must not exceed the PI step position.
 
 **input** 
 - step: the final target step to move to (NOTE: backlash is compensated for because the abs move will always move away from the PI position. )
@@ -69,9 +65,9 @@ hard stop, the step counter will be off and the motor will have to be home initi
 # IRC state
 The IR cut motor is part of the motor class but has very limited functions available.  It can only be set to 2 states.    
 
-`IRC.State(self, state:int) -> int`
+`IRC.state(self, state:int) -> int`
 
-Set the IRC state to either visible or clear filter (or other options depending on the lens model)
+Set the IRC state to either visible or clear filter (or other options depending on the lens model).
 
 **input**
 - state: [  

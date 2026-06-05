@@ -10,18 +10,21 @@ There are functions to initialize the board and motors and to control the moveme
 - IRCInit: initialize the IR cut filter motor
 
 [[Motor movement functions|Motor movement functions]]
-- IRCState: set the filter switch state to 0 or 1 
+- IRC.state: set the filter switch state to 0 or 1 
 (For the following functions "motor" is replaced with "focus", "zoom" or "iris")
 - motor.home: send the motor to the home position and set the current step number
-- motor.moveAbs: move the motor to an absolute step number after sending it to home first.  Moving to absolute step < 0 is possible if setRespectLimits(False).  
+- motor.moveAbs: move the motor to an absolute step number using the built-in firmware function
 - motor.moveRel: move by a relative number of steps
-- motor.setMotorSpeed: set the motor speed in pulses per second (pps)
-- motor.setRespectLimits: turn on or off the home position limit stops for focus and zoom
-- motor.slowHomeApproach: (True) the motor will seek the home PI position, then jog back and seek it again at a slower speed.  If it is off, the motor won't do the additional jogging.  
 
 [[Information and setting functions|Information and setting functions]]
 - MCRBoard.readFWRevision: read board firmware revision
 - MCRBoard.readBoardSN: read board serial number
+- motor.setMotorSpeed: set the motor speed in pulses per second (pps)
+- motor.setHomingSpeed: set the motor homing speed
+- motor.setRespectLimits: turn on or off the home position limit stops for focus and zoom
+- motor.readMotorSetup: read motor configuration
+- motor.writeMotorSetup: write motor configuration
+- MCRControl.checkBoardCommunication: check and restart serial port communication
 
 ## Important variables
 

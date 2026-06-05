@@ -56,6 +56,21 @@ Motor subclass function: Set the motor speed (e.g `zoom.setMotorSpeed(1200)`).  
     err_range, out of acceptable range   
 ]
 
+# Set homing speed
+`setHomingSpeed(self, speed) -> int`
+
+Motor subclass function: Set the motor speed used when seeking the photointerrupter home position for focus/zoom motors. This is not applicable to the iris motor.
+This is not stored on the board (only in this module) but it should be in the speed range stored on the board EEPROM.  
+
+**input**
+- speed: speed to set [pps]
+
+**return**  
+[  
+    OK |  
+    err_range, out of acceptable range   
+]
+
 # Set respect limits
 `setRespectLimits(self, state:bool)`
 
@@ -82,17 +97,17 @@ NOTE: The returned values may be None if reading the motor setup is unsuccessful
 ### return: 
 [  
   success: True if MCR returned a valid response,  
-  motor type: stepper (0) or DC (1),   
-  use left stop: True/False,   
-  use right stop: True/False,   
+  motor type: stepper (0) or DC (1) or error code (<0),   
+  use wide/far stop: True/False,   
+  use tele/near stop: True/False,   
   max steps: maximum number of steps,   
   min speed: minimum speed,   
-  max speed: maximum speed  
+  max speed: maximum speed,
   errorVal: OK | error value
 ]
 
 # Write motor configuration
-`writeMotorSetup(self, useWideFarStop:bool, useTeleNeartStop:bool, maxSteps:int, minSpeed:int, maxSpeed:int) -> bool`
+`writeMotorSetup(self, useWideFarStop:bool, useTeleNearStop:bool, maxSteps:int, minSpeed:int, maxSpeed:int) -> bool`
 
 Motor class function: Write the configuration of the motor (e.g `zoom.writeMotorSetup(...)`). This is stored in the controller board memory for each motor and will
 persist over restart of the board.  
