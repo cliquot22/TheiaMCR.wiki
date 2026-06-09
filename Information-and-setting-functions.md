@@ -1,5 +1,5 @@
 # Information and Setting Functions  
-
+  
 These functions read board information, configure motor speeds and limit behavior, read and write motor configuration stored on the board, and manage the serial port connection.
 ---
 
